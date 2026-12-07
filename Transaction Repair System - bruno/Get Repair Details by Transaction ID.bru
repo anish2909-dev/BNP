@@ -1,0 +1,16 @@
+meta {
+  name: Get Repair Details by Transaction ID
+  type: http
+  seq: 3
+}
+
+get {
+  url: http://localhost:8080/api/v1/repairs/52d007bc-751e-40f6-81c6-305786f1015f
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-processing-indexes
+      author: trs
+      changes:
+        - createIndex: { tableName: transactions, indexName: idx_tx_status_next_attempt, columns: [{ column: { name: status } }, { column: { name: next_attempt_at } }] }
+        - createIndex: { tableName: outbox_events, indexName: idx_outbox_status_next_attempt, columns: [{ column: { name: status } }, { column: { name: next_attempt_at } }] }
+        - createIndex: { tableName: transaction_audit, indexName: idx_audit_transaction_created, columns: [{ column: { name: transaction_id } }, { column: { name: created_at } }] }

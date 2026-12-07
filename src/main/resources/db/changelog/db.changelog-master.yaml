@@ -1,0 +1,3 @@
+databaseChangeLog:
+  - include: { file: changes/001-core-tables.yaml, relativeToChangelogFile: true }
+  - include: { file: changes/002-indexes.yaml, relativeToChangelogFile: true }

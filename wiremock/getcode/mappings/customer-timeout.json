@@ -1,0 +1,9 @@
+{
+  "request": { "method": "GET", "url": "/external/customers/CUST1004/code" },
+  "response": {
+    "status": 200,
+    "fixedDelayMilliseconds": 10000,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": { "customerId": "CUST1004", "customerCode": "LATE1004" }
+  }
+}

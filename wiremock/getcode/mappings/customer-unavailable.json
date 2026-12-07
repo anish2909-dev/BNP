@@ -1,0 +1,1 @@
+{"request":{"method":"GET","url":"/external/customers/CUST1003/code"},"response":{"status":503,"headers":{"Content-Type":"application/json"},"jsonBody":{"errorCode":"SERVICE_UNAVAILABLE","message":"Customer code service unavailable"}}}

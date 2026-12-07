@@ -1,0 +1,8 @@
+{
+  "request": { "method": "GET", "url": "/external/customers/CUST1001/code" },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": { "customerId": "CUST1001", "customerCode": "BNP1001" }
+  }
+}

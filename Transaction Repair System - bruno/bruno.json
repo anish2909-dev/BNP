@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Transaction Repair System",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

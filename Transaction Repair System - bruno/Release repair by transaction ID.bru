@@ -1,0 +1,27 @@
+meta {
+  name: Release repair by transaction ID
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://localhost:8080/api/v1/repairs/52d007bc-751e-40f6-81c6-305786f1015f/release
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+  X-Operator-Id: support.user
+}
+
+body:json {
+  {
+    "remarks": "Customer code created in source application"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

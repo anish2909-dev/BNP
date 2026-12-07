@@ -1,0 +1,11 @@
+{
+  "request": { "method": "GET", "url": "/external/customers/CUST1005/code" },
+  "response": {
+    "status": 404,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "errorCode": "CODE_NOT_FOUND",
+      "message": "Customer code has not been created"
+    }
+  }
+}

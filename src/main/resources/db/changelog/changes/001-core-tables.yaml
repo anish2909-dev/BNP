@@ -1,0 +1,69 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-transactions
+      author: trs
+      changes:
+        - createTable:
+            tableName: transactions
+            columns:
+              - column: { name: id, type: uuid, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: transaction_ref, type: varchar(80), constraints: { nullable: false, unique: true } }
+              - column: { name: customer_id, type: varchar(80), constraints: { nullable: false } }
+              - column: { name: amount, type: "numeric(19,2)", constraints: { nullable: false } }
+              - column: { name: currency, type: varchar(3), constraints: { nullable: false } }
+              - column: { name: customer_code, type: varchar(100) }
+              - column: { name: status, type: varchar(32), constraints: { nullable: false } }
+              - column: { name: retry_count, type: int, defaultValueNumeric: 0, constraints: { nullable: false } }
+              - column: { name: version, type: bigint, defaultValueNumeric: 0, constraints: { nullable: false } }
+              - column: { name: next_attempt_at, type: timestamptz }
+              - column: { name: lock_owner, type: varchar(100) }
+              - column: { name: locked_until, type: timestamptz }
+              - column: { name: created_at, type: timestamptz, constraints: { nullable: false } }
+              - column: { name: updated_at, type: timestamptz, constraints: { nullable: false } }
+  - changeSet:
+      id: 002-repairs
+      author: trs
+      changes:
+        - createTable:
+            tableName: transaction_repairs
+            columns:
+              - column: { name: id, type: uuid, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: transaction_id, type: uuid, constraints: { nullable: false, unique: true, foreignKeyName: fk_repair_transaction, references: transactions(id) } }
+              - column: { name: failure_type, type: varchar(20), constraints: { nullable: false } }
+              - column: { name: error_code, type: varchar(100), constraints: { nullable: false } }
+              - column: { name: failure_reason, type: varchar(1000), constraints: { nullable: false } }
+              - column: { name: status, type: varchar(20), defaultValue: OPEN, constraints: { nullable: false } }
+              - column: { name: created_at, type: timestamptz, constraints: { nullable: false } }
+              - column: { name: updated_at, type: timestamptz, constraints: { nullable: false } }
+              - column: { name: version, type: bigint, defaultValueNumeric: 0, constraints: { nullable: false } }
+  - changeSet:
+      id: 003-audit
+      author: trs
+      changes:
+        - createTable:
+            tableName: transaction_audit
+            columns:
+              - column: { name: id, type: uuid, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: transaction_id, type: uuid, constraints: { nullable: false, foreignKeyName: fk_audit_transaction, references: transactions(id) } }
+              - column: { name: action, type: varchar(100), constraints: { nullable: false } }
+              - column: { name: performed_by, type: varchar(150), constraints: { nullable: false } }
+              - column: { name: remarks, type: varchar(1000) }
+              - column: { name: created_at, type: timestamptz, constraints: { nullable: false } }
+  - changeSet:
+      id: 004-outbox
+      author: trs
+      changes:
+        - createTable:
+            tableName: outbox_events
+            columns:
+              - column: { name: id, type: uuid, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: aggregate_id, type: uuid, constraints: { nullable: false, unique: true, foreignKeyName: fk_outbox_transaction, references: transactions(id) } }
+              - column: { name: event_type, type: varchar(100), constraints: { nullable: false } }
+              - column: { name: payload, type: jsonb, constraints: { nullable: false } }
+              - column: { name: status, type: varchar(20), constraints: { nullable: false } }
+              - column: { name: retry_count, type: int, defaultValueNumeric: 0, constraints: { nullable: false } }
+              - column: { name: next_attempt_at, type: timestamptz }
+              - column: { name: lock_owner, type: varchar(100) }
+              - column: { name: locked_until, type: timestamptz }
+              - column: { name: created_at, type: timestamptz, constraints: { nullable: false } }
+              - column: { name: published_at, type: timestamptz }

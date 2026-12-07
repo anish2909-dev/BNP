@@ -1,0 +1,16 @@
+meta {
+  name: Check Transaction Status
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://localhost:8080/api/v1/transactions/81b7cfe0-aa3e-4d4b-93c9-7794621e7c0b
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
